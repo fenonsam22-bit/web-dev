@@ -42,29 +42,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<'schemes' | 'about' | null>(null);
-  const [topBarHidden, setTopBarHidden] = useState(false);
   const [cinCopied, setCinCopied] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
   const t = TRANSLATIONS[lang];
-
-  // Collapse top utility bar smoothly on scroll down; reveal near top
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      if (currentY <= 16) {
-        setTopBarHidden(false);
-      } else if (currentY > 44 && currentY > lastScrollY) {
-        setTopBarHidden(true);
-      } else if (currentY < lastScrollY - 8 && currentY <= 44) {
-        setTopBarHidden(false);
-      }
-      lastScrollY = currentY;
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Close desktop dropdowns on outside click or Escape key
   useEffect(() => {
@@ -130,12 +110,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header ref={headerRef} className="sticky top-0 z-40 w-full pointer-events-none intro-navbar-root">
-      {/* 1. Top Utility Bar (Dark Emerald Green #06281c, smoothly collapses on scroll down) */}
-      <div
-        className={`pointer-events-auto bg-[#06281c] text-[#ECFDF5] border-b border-emerald-400/15 transition-all duration-300 ease-out overflow-hidden ${
-          topBarHidden ? 'max-h-0 opacity-0 border-b-0' : 'max-h-14 opacity-100'
-        }`}
-      >
+      {/* 1. Top Utility Bar */}
+      <div className="pointer-events-auto bg-[#06281c] text-[#ECFDF5] border-b border-emerald-400/15">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3 text-[11px] sm:text-xs">
           {/* Left side: Glowing lime status dot + CIN + copy button + divider + MapPin + Address */}
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -207,18 +183,18 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* 2. Main Navigation Bar (Floating pill card with smooth curved start & end caps) */}
-      <div className="px-3 sm:px-6 lg:px-8 pt-2.5 sm:pt-3 pb-1.5 pointer-events-none">
-        <div className="pointer-events-auto max-w-7xl mx-auto rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_10px_30px_-8px_rgba(6,40,28,0.14)] px-3 sm:px-4 lg:px-5">
-          <div className="flex items-center justify-between h-14 sm:h-[64px] gap-2 lg:gap-3">
+      <div className="px-2.5 sm:px-6 lg:px-8 pt-2.5 sm:pt-3 pb-1.5 pointer-events-none">
+        <div className="pointer-events-auto max-w-7xl mx-auto rounded-full bg-white border border-slate-200/90 shadow-[0_10px_30px_-8px_rgba(6,40,28,0.14)] px-2.5 sm:px-4 lg:px-5">
+          <div className="flex items-center justify-between h-14 sm:h-[64px] gap-1.5 sm:gap-2 lg:gap-3">
             {/* Left: Brand (Existing circular logo + TEAM STARS CHITS + REGISTERED CHIT FUND) */}
             <button
               type="button"
               onClick={() => handleLinkClick('home')}
-              className="flex items-center gap-2.5 sm:gap-3 text-left cursor-pointer select-none min-w-0 shrink-0 group focus-visible:outline-none"
+              className="flex items-center gap-2 sm:gap-3 text-left cursor-pointer select-none min-w-0 flex-1 sm:flex-initial sm:shrink-0 group focus-visible:outline-none"
             >
               <div
                 id="navbar-brand-logo"
-                className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-[#064E3B]/25 shadow-xs group-hover:scale-105 transition-transform bg-white shrink-0"
+                className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-[#064E3B]/25 shadow-xs group-hover:scale-105 transition-transform bg-white shrink-0"
               >
                 <img
                   src="/images/team-stars-logo.jpeg"
@@ -227,8 +203,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <div className="min-w-0">
-                <div className="text-sm sm:text-base lg:text-[17px] font-extrabold tracking-tight leading-none whitespace-nowrap">
+              <div className="min-w-0 flex-1">
+                <div className="text-[12px] sm:text-base lg:text-[17px] font-extrabold tracking-tight leading-tight sm:leading-none whitespace-normal sm:whitespace-nowrap">
                   <span className="text-[#0F172A]">
                     {lang === 'ta' ? 'டீம் ஸ்டார்ஸ் ' : 'TEAM STARS '}
                   </span>
@@ -236,7 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     {lang === 'ta' ? 'சிட்ஸ்' : 'CHITS'}
                   </span>
                 </div>
-                <span className="block text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 leading-none mt-1 whitespace-nowrap">
+                <span className="hidden min-[360px]:block text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 leading-none mt-1 whitespace-nowrap">
                   REGISTERED CHIT FUND
                 </span>
               </div>

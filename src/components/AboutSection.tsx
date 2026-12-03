@@ -141,11 +141,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
         {/* "Trust Through Transparency" Showcase Banner */}
         <MotionSection delay={0.06} className="mb-12 sm:mb-16">
           <div className="rounded-2xl border border-white/30 bg-white/35 backdrop-blur-md overflow-hidden isolate bg-clip-padding shadow-xl grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-6 relative border-b lg:border-b-0 lg:border-r border-white/25 bg-emerald-500/10 overflow-hidden h-[240px] sm:h-[310px] lg:h-auto lg:min-h-[330px]">
+            <div className="lg:col-span-6 relative border-b lg:border-b-0 lg:border-r border-white/25 bg-emerald-500/10 overflow-hidden aspect-[1024/572] md:aspect-auto md:h-[310px] lg:h-auto lg:min-h-[330px]">
               <img
                 src="/assets/aistudio/image_f747490f.png"
                 alt="Grow Your Wealth Safely with Team Stars Chit Funds"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-contain md:object-cover object-center"
               />
             </div>
 

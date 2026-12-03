@@ -48,11 +48,32 @@
   }
 
   html[lang="ta"] h1 {
-    font-size: clamp(1.65rem, 3.2vw, 2.65rem);
+    font-size: clamp(1.35rem, 5.8vw, 2.65rem);
   }
 
   html[lang="ta"] h2 {
     font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  }
+
+  html[lang="ta"] h1,
+  html[lang="ta"] h2,
+  html[lang="ta"] h3,
+  html[lang="ta"] h4,
+  html[lang="ta"] p,
+  html[lang="ta"] button,
+  html[lang="ta"] a,
+  html[lang="ta"] span {
+    overflow-wrap: anywhere;
+    word-break: normal;
+    letter-spacing: normal;
+  }
+
+  html[lang="ta"] h1,
+  html[lang="ta"] h2,
+  html[lang="ta"] h3,
+  html[lang="ta"] h4 {
+    max-width: 100%;
+    padding-block: 0.08em;
   }
 }
 
@@ -222,12 +243,12 @@
 .heading-3d-pop-dark,
 .side-heading-3d-pop,
 .side-heading-3d-pop-dark {
-  display: inline-block;
+  display: block;
+  max-width: 100%;
   transform: translate3d(0, 0, 0);
   transition:
     transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     text-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
   cursor: default;
 }
 
@@ -240,19 +261,6 @@
     0px 0px 0px rgba(6, 78, 59, 0),
     0px 0px 0px rgba(5, 46, 34, 0),
     0px 0px 0px rgba(5, 46, 34, 0);
-}
-
-.heading-3d-pop:hover,
-.heading-3d-pop:focus-visible {
-  transform: translate3d(-6px, -6px, 0);
-  text-shadow:
-    1px 1px 0px rgba(16, 185, 129, 0.95),
-    2px 2px 0px rgba(5, 150, 105, 0.95),
-    3px 3px 0px rgba(4, 120, 87, 0.95),
-    4px 4px 0px rgba(6, 95, 70, 0.95),
-    5px 5px 0px rgba(6, 78, 59, 0.95),
-    6px 6px 0px rgba(5, 46, 34, 0.95),
-    12px 14px 20px rgba(5, 46, 34, 0.26);
 }
 
 .heading-3d-pop:active {
@@ -277,19 +285,6 @@
     0px 0px 0px rgba(4, 62, 46, 0),
     0px 0px 0px rgba(2, 28, 20, 0),
     0px 0px 0px rgba(0, 0, 0, 0);
-}
-
-.heading-3d-pop-dark:hover,
-.heading-3d-pop-dark:focus-visible {
-  transform: translate3d(-6px, -6px, 0);
-  text-shadow:
-    1px 1px 0px rgba(101, 232, 58, 0.85),
-    2px 2px 0px rgba(34, 197, 94, 0.88),
-    3px 3px 0px rgba(16, 185, 129, 0.92),
-    4px 4px 0px rgba(6, 95, 70, 0.96),
-    5px 5px 0px rgba(4, 62, 46, 0.98),
-    6px 6px 0px rgba(2, 28, 20, 1),
-    12px 14px 22px rgba(0, 0, 0, 0.52);
 }
 
 .heading-3d-pop-dark:active {
@@ -317,19 +312,6 @@
     0px 0px 0px rgba(5, 46, 34, 0);
 }
 
-.side-heading-3d-pop:hover,
-.side-heading-3d-pop:focus-visible {
-  transform: translate3d(-4px, -4px, 0);
-  text-shadow:
-    0.7px 0.7px 0px rgba(16, 185, 129, 0.92),
-    1.4px 1.4px 0px rgba(5, 150, 105, 0.92),
-    2.1px 2.1px 0px rgba(4, 120, 87, 0.94),
-    2.8px 2.8px 0px rgba(6, 95, 70, 0.95),
-    3.5px 3.5px 0px rgba(6, 78, 59, 0.95),
-    4.2px 4.2px 0px rgba(5, 46, 34, 0.95),
-    8px 10px 14px rgba(5, 46, 34, 0.22);
-}
-
 .side-heading-3d-pop:active {
   transform: translate3d(0, 0, 0);
   transition-duration: 0.09s;
@@ -354,19 +336,6 @@
     0px 0px 0px rgba(0, 0, 0, 0);
 }
 
-.side-heading-3d-pop-dark:hover,
-.side-heading-3d-pop-dark:focus-visible {
-  transform: translate3d(-4px, -4px, 0);
-  text-shadow:
-    0.7px 0.7px 0px rgba(101, 232, 58, 0.85),
-    1.4px 1.4px 0px rgba(34, 197, 94, 0.88),
-    2.1px 2.1px 0px rgba(16, 185, 129, 0.92),
-    2.8px 2.8px 0px rgba(6, 95, 70, 0.96),
-    3.5px 3.5px 0px rgba(4, 62, 46, 0.98),
-    4.2px 4.2px 0px rgba(2, 28, 20, 1),
-    8px 10px 16px rgba(0, 0, 0, 0.48);
-}
-
 .side-heading-3d-pop-dark:active {
   transform: translate3d(0, 0, 0);
   transition-duration: 0.09s;
@@ -378,6 +347,60 @@
     0px 0px 0px rgba(4, 62, 46, 0),
     0px 0px 0px rgba(2, 28, 20, 0),
     0px 0px 0px rgba(0, 0, 0, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .heading-3d-pop:hover,
+  .heading-3d-pop:focus-visible {
+    transform: translate3d(-6px, -6px, 0);
+    text-shadow:
+      1px 1px 0px rgba(16, 185, 129, 0.95),
+      2px 2px 0px rgba(5, 150, 105, 0.95),
+      3px 3px 0px rgba(4, 120, 87, 0.95),
+      4px 4px 0px rgba(6, 95, 70, 0.95),
+      5px 5px 0px rgba(6, 78, 59, 0.95),
+      6px 6px 0px rgba(5, 46, 34, 0.95),
+      12px 14px 20px rgba(5, 46, 34, 0.26);
+  }
+
+  .heading-3d-pop-dark:hover,
+  .heading-3d-pop-dark:focus-visible {
+    transform: translate3d(-6px, -6px, 0);
+    text-shadow:
+      1px 1px 0px rgba(101, 232, 58, 0.85),
+      2px 2px 0px rgba(34, 197, 94, 0.88),
+      3px 3px 0px rgba(16, 185, 129, 0.92),
+      4px 4px 0px rgba(6, 95, 70, 0.96),
+      5px 5px 0px rgba(4, 62, 46, 0.98),
+      6px 6px 0px rgba(2, 28, 20, 1),
+      12px 14px 22px rgba(0, 0, 0, 0.52);
+  }
+
+  .side-heading-3d-pop:hover,
+  .side-heading-3d-pop:focus-visible {
+    transform: translate3d(-4px, -4px, 0);
+    text-shadow:
+      0.7px 0.7px 0px rgba(16, 185, 129, 0.92),
+      1.4px 1.4px 0px rgba(5, 150, 105, 0.92),
+      2.1px 2.1px 0px rgba(4, 120, 87, 0.94),
+      2.8px 2.8px 0px rgba(6, 95, 70, 0.95),
+      3.5px 3.5px 0px rgba(6, 78, 59, 0.95),
+      4.2px 4.2px 0px rgba(5, 46, 34, 0.95),
+      8px 10px 14px rgba(5, 46, 34, 0.22);
+  }
+
+  .side-heading-3d-pop-dark:hover,
+  .side-heading-3d-pop-dark:focus-visible {
+    transform: translate3d(-4px, -4px, 0);
+    text-shadow:
+      0.7px 0.7px 0px rgba(101, 232, 58, 0.85),
+      1.4px 1.4px 0px rgba(34, 197, 94, 0.88),
+      2.1px 2.1px 0px rgba(16, 185, 129, 0.92),
+      2.8px 2.8px 0px rgba(6, 95, 70, 0.96),
+      3.5px 3.5px 0px rgba(4, 62, 46, 0.98),
+      4.2px 4.2px 0px rgba(2, 28, 20, 1),
+      8px 10px 16px rgba(0, 0, 0, 0.48);
+  }
 }
 
 /* Scroll Reveal Animation */
@@ -569,8 +592,7 @@
 /* ==========================================================================
    3D Brand Logo Loading / Intro Animation (.is-loading -> .is-flying -> .loaded)
    ========================================================================== */
-.intro-page-content,
-.intro-navbar-root > div {
+.intro-page-content {
   transition:
     filter 0.68s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.68s ease;
@@ -581,24 +603,12 @@ body.is-loading {
 }
 
 body.is-loading .intro-page-content {
-  filter: blur(8px);
-  opacity: 0.42;
+  filter: none;
+  opacity: 1;
   pointer-events: none;
 }
 
-body.is-loading .intro-navbar-root > div {
-  filter: blur(6px);
-  opacity: 0.38;
-  pointer-events: none !important;
-}
-
-body.is-loading #navbar-brand-logo,
-body.is-flying #navbar-brand-logo {
-  opacity: 0;
-}
-
-body.is-flying .intro-page-content,
-body.is-flying .intro-navbar-root > div {
+body.is-flying .intro-page-content {
   filter: blur(0px);
   opacity: 1;
   pointer-events: none;
@@ -608,19 +618,6 @@ body.loaded .intro-page-content {
   filter: none;
   opacity: 1;
   pointer-events: auto;
-}
-
-body.loaded .intro-navbar-root > div {
-  filter: none;
-  opacity: 1;
-}
-
-body.loaded #navbar-brand-logo {
-  opacity: 1;
-}
-
-body.intro-just-landed #navbar-brand-logo {
-  animation: introNavbarLogoSettle 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .intro-backdrop {
@@ -643,7 +640,7 @@ body.intro-just-landed #navbar-brand-logo {
   will-change: transform;
   transform-style: preserve-3d;
   transform: translate3d(0px, 0px, 0px) scale(1) rotateY(0deg);
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .intro-logo-3d {
@@ -652,7 +649,7 @@ body.intro-just-landed #navbar-brand-logo {
 }
 
 .intro-spin-active {
-  animation: introLogoSpin3D 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: introLogoSpin3D 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .intro-spin-settled {
@@ -671,24 +668,10 @@ body.intro-just-landed #navbar-brand-logo {
 
 @keyframes introLogoSpin3D {
   0% {
-    opacity: 0;
-    transform: scale(0.55) rotateY(-220deg) rotateX(12deg);
-  }
-  22% {
-    opacity: 1;
-    transform: scale(1.08) rotateY(0deg) rotateX(4deg);
-  }
-  58% {
-    opacity: 1;
-    transform: scale(1.02) rotateY(360deg) rotateX(-4deg);
-  }
-  84% {
-    opacity: 1;
-    transform: scale(1.05) rotateY(540deg) rotateX(2deg);
+    transform: scale(0.92) rotateY(-12deg);
   }
   100% {
-    opacity: 1;
-    transform: scale(1) rotateY(720deg) rotateX(0deg);
+    transform: scale(1) rotateY(0deg);
   }
 }
 
@@ -700,21 +683,6 @@ body.intro-just-landed #navbar-brand-logo {
   50% {
     transform: scale(1.12);
     opacity: 1;
-  }
-}
-
-@keyframes introNavbarLogoSettle {
-  0% {
-    transform: scale(0.86);
-  }
-  45% {
-    transform: scale(1.14);
-  }
-  75% {
-    transform: scale(0.96);
-  }
-  100% {
-    transform: scale(1);
   }
 }
 

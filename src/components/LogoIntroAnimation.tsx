@@ -1,10 +1,25 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-const SPIN_DURATION_MS = 1650;
-const FLY_DURATION_MS = 720;
+const SPIN_DURATION_MS = 900;
+const FLY_DURATION_MS = 500;
+const INTRO_SEEN_KEY = 'teamstars_intro_seen';
+
+const getInitialPhase = (): 'spinning' | 'done' => {
+  if (typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return 'done';
+  }
+
+  try {
+    if (window.sessionStorage.getItem(INTRO_SEEN_KEY) === 'true') return 'done';
+    window.sessionStorage.setItem(INTRO_SEEN_KEY, 'true');
+    return 'spinning';
+  } catch {
+    return 'done';
+  }
+};
 
 export const LogoIntroAnimation: React.FC = () => {
-  const [phase, setPhase] = useState<'spinning' | 'flying' | 'done'>('spinning');
+  const [phase, setPhase] = useState<'spinning' | 'flying' | 'done'>(getInitialPhase);
 
   const [flyTransform, setFlyTransform] = useState<string>(
     'translate3d(0px, 0px, 0px) scale(1) rotateY(0deg)'

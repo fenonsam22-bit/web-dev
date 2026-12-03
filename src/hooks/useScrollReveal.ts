@@ -2,10 +2,8 @@ import { useEffect } from 'react';
 
 /**
  * Observes all `.reveal` elements using the native IntersectionObserver API.
- * - Bi-directional: adds `.active` when entering the viewport (`entry.isIntersecting`)
- *   and removes `.active` when scrolling out of view so it replays in both directions.
- * - Uses `threshold: 0.15` and `rootMargin: '0px 0px -40px 0px'`.
- * - Continues observing elements without calling `unobserve`.
+ * - Reveals each element once when it enters the viewport.
+ * - Uses `threshold: 0.05` and `rootMargin: '0px 0px -40px 0px'`.
  * - Respects `prefers-reduced-motion: reduce` and automatically observes
  *   dynamically mounted `.reveal` elements.
  */
@@ -33,13 +31,12 @@ export function useScrollReveal() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('active');
-          } else {
-            entry.target.classList.remove('active');
+            observer.unobserve(entry.target);
           }
         });
       },
       {
-        threshold: 0.15,
+        threshold: 0.05,
         rootMargin: '0px 0px -40px 0px'
       }
     );
